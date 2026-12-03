@@ -1,0 +1,10 @@
+{
+  "name": "common-hours",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A timezone-aware meeting planner with busy-time exclusion, local transactional storage and UTC calendar export.",
+  "engines": { "node": ">=22" },
+  "scripts": { "dev": "node scripts/serve.mjs", "test": "node --test test/*.test.mjs", "build": "node scripts/build.mjs" },
+  "license": "MIT"
+}

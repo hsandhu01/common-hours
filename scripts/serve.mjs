@@ -1,0 +1,3 @@
+import http from 'node:http';import {readFile} from 'node:fs/promises';import path from 'node:path';
+const root=path.resolve('src');
+http.createServer(async(req,res)=>{try{const name=new URL(req.url,'http://localhost').pathname.replace(/\/$/,'/index.html'),target=path.resolve(root,'.'+name);if(!target.startsWith(root+path.sep))throw Error();const content=await readFile(target);res.writeHead(200,{'Content-Type':{'.html':'text/html','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml'}[path.extname(target)]??'application/octet-stream','Cache-Control':'no-store'});res.end(content);}catch{res.writeHead(404);res.end('Not found');}}).listen(4200,'127.0.0.1',()=>console.log('Common Hours: http://localhost:4200'));
